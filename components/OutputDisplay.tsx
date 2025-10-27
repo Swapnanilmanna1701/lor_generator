@@ -13,13 +13,13 @@ interface OutputDisplayProps {
 
 const LoadingSpinner: React.FC = () => (
     <div className="flex flex-col items-center justify-center space-y-4">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400"></div>
-        <p className="text-lg text-gray-300">Generating your letter...</p>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+        <p className="text-lg text-gray-600">Generating your letter...</p>
     </div>
 );
 
 const Placeholder: React.FC = () => (
-     <div className="text-center text-gray-400 h-full flex items-center justify-center">
+     <div className="text-center text-gray-500 h-full flex items-center justify-center">
         <p>Fill out the form and click "Generate Professional LOR" to create your personalized letter of recommendation.</p>
     </div>
 );
@@ -98,27 +98,27 @@ const OutputDisplay: React.FC<OutputDisplayProps> = ({ lor, isLoading, error, se
     return (
         <Card className="sticky top-8 flex flex-col h-[calc(100vh-4rem)] max-h-[950px]">
             <div className="flex justify-between items-center mb-4">
-                <h2 className="text-2xl font-semibold text-white">Generated Letter</h2>
+                <h2 className="text-2xl font-semibold text-gray-900">Generated Letter</h2>
                 {lor && !isLoading && (
                      <button
                         onClick={handleCopy}
-                        className="p-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors text-gray-300"
+                        className="p-2 bg-gray-200 hover:bg-gray-300 rounded-lg transition-colors text-gray-600"
                         aria-label="Copy to clipboard"
                     >
-                        {copied ? <CheckIcon className="w-5 h-5 text-green-400" /> : <ClipboardIcon className="w-5 h-5" />}
+                        {copied ? <CheckIcon className="w-5 h-5 text-green-500" /> : <ClipboardIcon className="w-5 h-5" />}
                     </button>
                 )}
             </div>
 
-            <div className="relative flex-grow min-h-[50vh] bg-gray-800 rounded-md shadow-inner">
-                {isLoading && <div className="absolute inset-0 flex items-center justify-center bg-gray-800/80 backdrop-blur-sm rounded-md"><LoadingSpinner /></div>}
-                {!isLoading && error && <div className="p-6 text-red-400 border border-red-500 bg-red-900/20 rounded-md">{error}</div>}
+            <div className="relative flex-grow min-h-[50vh] bg-gray-50 rounded-md shadow-inner ring-1 ring-inset ring-gray-200">
+                {isLoading && <div className="absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-sm rounded-md"><LoadingSpinner /></div>}
+                {!isLoading && error && <div className="p-6 text-red-700 border border-red-300 bg-red-50 rounded-md">{error}</div>}
                 {!isLoading && !error && !lor && <div className="p-6 h-full"><Placeholder /></div>}
                 {!isLoading && !error && lor && (
                     <textarea
                         value={lor}
                         onChange={(e) => setLor(e.target.value)}
-                        className="absolute inset-0 w-full h-full p-6 bg-transparent resize-none focus:outline-none font-sans text-gray-200 leading-relaxed overflow-y-auto"
+                        className="absolute inset-0 w-full h-full p-6 bg-transparent resize-none focus:outline-none font-sans text-gray-800 leading-relaxed overflow-y-auto"
                         aria-label="Editable Letter Content"
                         spellCheck="false"
                     />
@@ -126,18 +126,18 @@ const OutputDisplay: React.FC<OutputDisplayProps> = ({ lor, isLoading, error, se
             </div>
 
              {lor && !isLoading && !error && (
-                <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 pt-4 border-t border-gray-700">
-                    <span className="text-sm font-medium text-gray-300 whitespace-nowrap">Export As:</span>
+                <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 pt-4 border-t border-gray-200">
+                    <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Export As:</span>
                     <button 
                         onClick={handleExportPdf} 
-                        className="w-full sm:w-auto flex-1 text-center px-4 py-2 text-sm font-semibold rounded-md text-white bg-red-600 hover:bg-red-700 disabled:bg-red-800 disabled:cursor-not-allowed transition"
+                        className="w-full sm:w-auto flex-1 text-center px-4 py-2 text-sm font-semibold rounded-md text-white bg-red-600 hover:bg-red-700 disabled:bg-red-400 disabled:cursor-not-allowed transition"
                         disabled={!!isExporting}
                     >
                         {isExporting === 'pdf' ? 'Exporting...' : 'PDF'}
                     </button>
                     <button 
                         onClick={handleExportDocx} 
-                        className="w-full sm:w-auto flex-1 text-center px-4 py-2 text-sm font-semibold rounded-md text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-800 disabled:cursor-not-allowed transition"
+                        className="w-full sm:w-auto flex-1 text-center px-4 py-2 text-sm font-semibold rounded-md text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed transition"
                         disabled={!!isExporting}
                     >
                         {isExporting === 'docx' ? 'Exporting...' : 'DOCX'}

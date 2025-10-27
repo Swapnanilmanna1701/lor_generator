@@ -29,7 +29,7 @@ const App: React.FC = () => {
     }, []);
 
     return (
-        <div className="min-h-screen bg-gray-900 text-gray-100 font-sans">
+        <div className="min-h-screen bg-gray-100 text-gray-800 font-sans">
             <Header />
             <main className="container mx-auto px-4 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -43,7 +43,7 @@ const App: React.FC = () => {
                     />
                 </div>
             </main>
-             <footer className="text-center py-6 text-gray-500 text-sm">
+             <footer className="text-center py-6 text-gray-600 text-sm">
                 <p>Powered by Google Gemini. Built with React & Tailwind CSS.</p>
             </footer>
         </div>

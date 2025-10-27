@@ -42,12 +42,12 @@ const LorForm: React.FC<LorFormProps> = ({ onGenerate, isLoading }) => {
     };
 
     const SectionHeader: React.FC<{ title: string }> = ({ title }) => (
-        <h2 className="text-xl font-semibold text-white border-b border-gray-600 pb-2 mb-4">{title}</h2>
+        <h2 className="text-xl font-semibold text-gray-900 border-b border-gray-200 pb-2 mb-4">{title}</h2>
     );
 
     return (
         <Card>
-            <h1 className="text-2xl font-bold text-white mb-6">Letter Details</h1>
+            <h1 className="text-2xl font-bold text-gray-900 mb-6">Letter Details</h1>
             <form onSubmit={handleSubmit} className="space-y-8">
                 <fieldset className="space-y-4">
                     <SectionHeader title="Applicant Details" />
@@ -89,8 +89,8 @@ const LorForm: React.FC<LorFormProps> = ({ onGenerate, isLoading }) => {
                     <SectionHeader title="Style & Support" />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2">Tone</label>
-                            <select name="tone" value={formData.tone} onChange={handleChange} className="w-full bg-gray-700 border border-gray-600 text-white rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5">
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Tone</label>
+                            <select name="tone" value={formData.tone} onChange={handleChange} className="w-full bg-white border border-gray-300 text-gray-900 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5">
                                 <option>Professional</option>
                                 <option>Formal</option>
                                 <option>Enthusiastic</option>
@@ -99,16 +99,16 @@ const LorForm: React.FC<LorFormProps> = ({ onGenerate, isLoading }) => {
                             </select>
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2">LOR Type</label>
-                            <select name="lorType" value={formData.lorType} onChange={handleChange} className="w-full bg-gray-700 border border-gray-600 text-white rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5">
+                            <label className="block text-sm font-medium text-gray-700 mb-2">LOR Type</label>
+                            <select name="lorType" value={formData.lorType} onChange={handleChange} className="w-full bg-white border border-gray-300 text-gray-900 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5">
                                 <option>College/University</option>
                                 <option>Job Application</option>
                                 <option>Scholarship</option>
                             </select>
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2">Recommendation Strength</label>
-                            <select name="recommendationStrength" value={formData.recommendationStrength} onChange={handleChange} className="w-full bg-gray-700 border border-gray-600 text-white rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5">
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Recommendation Strength</label>
+                            <select name="recommendationStrength" value={formData.recommendationStrength} onChange={handleChange} className="w-full bg-white border border-gray-300 text-gray-900 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5">
                                 <option>Strongly Recommend</option>
                                 <option>Highest Recommendation</option>
                                 <option>Recommend</option>
