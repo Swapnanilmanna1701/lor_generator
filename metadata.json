@@ -1,0 +1,5 @@
+{
+  "name": "AI Letter of Recommendation Generator",
+  "description": "An intelligent web application that helps users generate professional and personalized Letters of Recommendation (LORs) by providing key information and leveraging the Gemini API for content creation.",
+  "requestFramePermissions": []
+}
